@@ -40,3 +40,14 @@ void loop() {
   Serial.println("al sonoro rugir del cannion");  //imprime el mensaje
   delay (4000);  //crea un delay de 4000 milisegundos
 ```
+
+Al ejecutar el código desde la terminal, se obtiene el siguiente resultado: 
+
+![image](https://user-images.githubusercontent.com/101828467/235278260-4231c0cc-87a7-4913-af16-46d46d7a98d6.jpeg)
+
+Como podemos ver una vez que mandamos a llamar al programa de Python este automáticamente revisa el puerto de la raspberry que declaramos. Toma la información dentro de la tarjeta y la imprime dentro de la terminal.
+
+## Conclusiones
+
+Gracias a esta actividad se logró retomar el funcionamiento de la comunicación serial entre dos dispositivos. Además, pudimos percatarnos que este tipo de ejercicios pueden completarse con un sinfín de lenguajes de programación, incluyendo en este caso a Python. Dada la sencillez de su sintaxis, verdaderamente leer la comunicación es muy eficiente a diferencia de otros lenguajes, tal como lo fue en VHDL en el bloque anterior _Diseño con lógica programable _
+
