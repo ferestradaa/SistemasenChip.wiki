@@ -15,4 +15,19 @@ En primera instancia, se deben incluir las librerías necesarias para adaptar un
 #include <Arduino_FreeRTOS.h>
 ```
 
+Se incluyen también las cabeceras para incluir métodos y controlar los sensores del Mbot. Para hacerlos funcionar es necesario también crear una carpeta con los recursos necesarios dentro de la misma carpeta del proyecto de Arduino. Se adjunta esta 
+
+```ino 
+#include "src/MeSingleLineFollower.h"
+#include "src/MeCollisionSensor.h"
+#include "src/MeBarrierSensor.h"
+#include "src/MeNewRGBLed.h"
+MeBarrierSensor barrier_60(60);
+MeBarrierSensor barrier_61(61);
+MeBarrierSensor barrier_62(62);
+MeCollisionSensor collision_65(65); 
+MeCollisionSensor collision_66(66); 
+
+```
+Posteriormente, se da inicio al setup. Dada la estructura de un programa de FreeRtos, se incluye la creación de las tareas así como la declaración de registros y puertos a utilizar. 
  
