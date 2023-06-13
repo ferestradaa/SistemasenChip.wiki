@@ -8,7 +8,7 @@
 * [Implementación de teclado matricial](https://github.com/ferestradaa/SistemasenChip/wiki/Implementaci%C3%B3n-de-teclado-matricial)
 * [Implementación de sensores de Mbot](https://github.com/ferestradaa/SistemasenChip/wiki/Implementaci%C3%B3n-de-sensores-de-Mbot)
 * [Diseño de reproductor de música](https://github.com/ferestradaa/SistemasenChip/wiki/Dise%C3%B1o-de-reproductor-de-m%C3%BAsica)
-* [Implementación de Pantalla OLED](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
+* [Implementación de Pantalla OLED](https://github.com/ferestradaa/SistemasenChip/wiki/Implementaci%C3%B3n-de-Pantalla-OLED)
 
 ***
 ## Actividades previas
