@@ -4,7 +4,7 @@
 
 ## Indice
 * [Control de motores de Mbot con C](https://github.com/ferestradaa/SistemasenChip/wiki/Control-de-motores-de-Mbot-con-C)
-* [Comunicación Serial con Esp32](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
+* [Comunicación Serial con Esp32]([Comunicación Serial con Esp32](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C))
 * [Implementación de teclado matricial](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
 * [Implementación de sensores de Mbot](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
 * [Diseño de reproductor de música](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
