@@ -1,1 +1,3 @@
-[Control de motores de Mbot con C](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-UART)
+*** 
+### Introducción 
+ A continuación se presenta el código implementado para obtener el control de motores del Mbot utilizando lenguaje C y el IDE de Arduino a través del uso de sistemas operativos en tiempo real usando FreeRtos. Cabe recalcar que a pesar de que se esta recurriendo al IDE de Arduino, el programa no depende del uso de funciones genéricas de Arduino, si no de C completamente. Es decir, se utilizan registros y puertos del microcontrolador protagonista, siendo el ATMEGA 2650. 
