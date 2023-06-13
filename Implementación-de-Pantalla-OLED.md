@@ -1,1 +1,1 @@
-a
+Además de que la información de la canción reproducida se viera dentro de nuestra interfaz, también buscábamos que se proyectara al mismo tiempo en una pantalla oled de 128x64 0.96 para Arduino.
