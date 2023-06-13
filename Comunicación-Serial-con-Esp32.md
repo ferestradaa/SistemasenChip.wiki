@@ -1,0 +1,1 @@
+[Comunicación Serial con Esp32](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
