@@ -7,7 +7,7 @@
 * [Comunicación Serial con Esp32](https://github.com/ferestradaa/SistemasenChip/wiki/Comunicaci%C3%B3n-Serial-con-Esp32)
 * [Implementación de teclado matricial](https://github.com/ferestradaa/SistemasenChip/wiki/Implementaci%C3%B3n-de-teclado-matricial)
 * [Implementación de sensores de Mbot](https://github.com/ferestradaa/SistemasenChip/wiki/Implementaci%C3%B3n-de-sensores-de-Mbot)
-* [Diseño de reproductor de música](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
+* [Diseño de reproductor de música](https://github.com/ferestradaa/SistemasenChip/wiki/Dise%C3%B1o-de-reproductor-de-m%C3%BAsica)
 * [Implementación de Pantalla OLED](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
 
 ***
