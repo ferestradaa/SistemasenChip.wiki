@@ -1,3 +1,4 @@
+
 #pyuic5.exe -x p1.ui -o p1.py
 import os
 from PyQt5 import QtGui, QtCore
@@ -265,8 +266,7 @@ class Ui_MainWindow(QtWidgets.QMainWindow,Ui_MainWindow):
         firebase = pyrebase.initialize_app(config)
         db = firebase.database()
         upload= db.child("Direction").set("s")
-        
-    
+
 if __name__ == "__main__":
     app = QtWidgets.QApplication([])
     window = Ui_MainWindow()
