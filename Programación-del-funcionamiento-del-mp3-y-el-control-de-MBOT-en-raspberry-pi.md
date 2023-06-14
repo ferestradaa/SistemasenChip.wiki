@@ -1,4 +1,4 @@
-`#pyuic5.exe -x p1.ui -o p1.py
+#pyuic5.exe -x p1.ui -o p1.py
 import os
 from PyQt5 import QtGui, QtCore
 #from PyQt5.QtCore import *
@@ -49,7 +49,7 @@ class Ui_MainWindow(QtWidgets.QMainWindow,Ui_MainWindow):
         self.abajo_button.clicked.connect(self.atras)
         self.izquierda_button.clicked.connect(self.izquierda)
         self.derecha_button.clicked.connect(self.derecha)
-        self.detener_button.clicked.connect(self.detener)`
+        self.detener_button.clicked.connect(self.detener)
         
         #leemos las 100 canciones guardadas
         for i in range (1,101):
@@ -266,8 +266,9 @@ class Ui_MainWindow(QtWidgets.QMainWindow,Ui_MainWindow):
         db = firebase.database()
         upload= db.child("Direction").set("s")
         
-`if __name__ == "__main__":
+    
+if __name__ == "__main__":
     app = QtWidgets.QApplication([])
     window = Ui_MainWindow()
     window.show()
-    app.exec_()`
+    app.exec_()
