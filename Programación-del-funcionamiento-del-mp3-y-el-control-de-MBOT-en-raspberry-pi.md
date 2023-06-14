@@ -266,7 +266,6 @@ class Ui_MainWindow(QtWidgets.QMainWindow,Ui_MainWindow):
         db = firebase.database()
         upload= db.child("Direction").set("s")
         
-    
 if __name__ == "__main__":
     app = QtWidgets.QApplication([])
     window = Ui_MainWindow()
