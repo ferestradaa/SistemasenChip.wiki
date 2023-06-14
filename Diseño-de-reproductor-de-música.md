@@ -268,4 +268,4 @@ if __name__ == "__main__":
     MainWindow.show()
     sys.exit(app.exec_())
 
-Ya que implementamos este código lo siguiente es asignar un acción o los botones y cuadros de texto por medio del siguiente código:
+Ya que implementamos este código lo siguiente es asignar un acción a los botones y cuadros de texto por medio del siguiente código:
