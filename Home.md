@@ -9,6 +9,7 @@
 * [Implementación de sensores de Mbot](https://github.com/ferestradaa/SistemasenChip/wiki/Implementaci%C3%B3n-de-sensores-de-Mbot)
 * [Diseño de reproductor de música](https://github.com/ferestradaa/SistemasenChip/wiki/Dise%C3%B1o-de-reproductor-de-m%C3%BAsica)
 * [Implementación de Pantalla OLED](https://github.com/ferestradaa/SistemasenChip/wiki/Implementaci%C3%B3n-de-Pantalla-OLED)
+* [Programación del funcionamiento del MP3 y el control de Mbot en raspberry pi](https://github.com/ferestradaa/SistemasenChip/wiki/Programación-del-funcionamiento-del-mp3-y-el-control-de-MBOT-en-raspberry-pi)
 
 ***
 ## Actividades previas
