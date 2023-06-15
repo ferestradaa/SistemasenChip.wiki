@@ -334,12 +334,12 @@ El primero el cual lo llamamos Proyecto.desktop, se el acceso directo en si, en 
     Encoding=UTF-8
     Terminal=false
 ```
-El segundo archi es el Control.sh este simplemente contiene lo que se escribirá en la terminal para que nuestro Python pueda ser ejecutado.
+El segundo archivo es el Control.sh este simplemente contiene lo que se escribirá en la terminal para que nuestro Python pueda ser ejecutado.
 ```
     cd "/home/equipo/Documents/mp32"
     python3 Main.py
 ```
-y por ultimo en una terminal del sistema debeos escribir el siguiente comando para darle la autorización necesaria al Linux para crear el acceso directo.
+y por último en una terminal del sistema debeos escribir el siguiente comando para darle la autorización necesaria al Linux para crear el acceso directo.
 ```
     chmod 777 Proyecto.desktop
     chmod 777 Control.sh
