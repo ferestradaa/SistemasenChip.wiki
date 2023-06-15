@@ -321,3 +321,26 @@ Y por ultimo este if inicializa la interfaz cuando el código es ejecutado.
         window.show()
         app.exec_()
 ```
+
+Para obtener el acceso directo en el raspberry para nuestro proyecto se crearon dos archivos:
+El primero el cual lo llamamos Proyecto.desktop, se el acceso directo en si, en este simplemente escribimos el nombre que tendrá el acceso directo, una descripción breve, la url de la imagen para el icono, la url del donde se encuentra nuestro archivo ejecuta del cual vamos a hablar mas adelante, el tipo de archivo, el tico de codificación, si es que queremos que la terminal se abra junto a nuestro programa.
+```
+    [Desktop Entry]
+    Name=Mp3&Mbot
+    Coment=Proyecto disenio en chips
+    Icon=/home/equipo/Documents/mp32/mp3_imagen/mbotmega.png
+    Exec=/home/equipo/Documents/mp32/Control.sh
+    Type=Application
+    Encoding=UTF-8
+    Terminal=false
+```
+El segundo archi es el Control.sh este simplemente contiene lo que se escribirá en la terminal para que nuestro Python pueda ser ejecutado.
+```
+    cd "/home/equipo/Documents/mp32"
+    python3 Main.py
+```
+y por ultimo en una terminal del sistema debeos escribir el siguiente comando para darle la autorización necesaria al Linux para crear el acceso directo.
+```
+    chmod 777 Proyecto.desktop
+    chmod 777 Control.sh
+```
