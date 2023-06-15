@@ -223,7 +223,7 @@ Posterior a esto se pone play y se obtienen los datos de la canción que este ca
                 #llamamos el dato canion de la firebase
                 firebase = pyrebase.initialize_app(config)
                 db = firebase.database()
-                m= db.child("Cancion").get()
+                m= db.child("Matrix").get()
                 mc= m.val()
                 #acualizamos el dato en la interfaz
                 self.NumC.setText(str(mc))
