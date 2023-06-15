@@ -313,7 +313,8 @@ Las ultimas 5 funciones (adelante, atrás, derecha, izquierda, detener) son muy 
             upload= db.child("Direction").set("s")
 ```
 Y por ultimo este if inicializa la interfaz cuando el código es ejecutado.
-py```
+
+```py
     if __name__ == "__main__":
         app = QtWidgets.QApplication([])
         window = Ui_MainWindow()
