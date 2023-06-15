@@ -1,7 +1,9 @@
 Para empezar con esta parte del proyecto, primero ya debemos conta con el archivo de la interfaz que en nuestro caso se llamaba mp32.py este archivo fue generando utilizando pyuic5, esto nos permitió convertir el archivo mp32.ui que fue generando utilizando QT Designer todo lo relacionado a esto lo puede encontrar en la sección "[Diseño de reproductor de música](https://github.com/ferestradaa/SistemasenChip/wiki/Dise%C3%B1o-de-reproductor-de-m%C3%BAsica)" dentro de esta wiki.
 
-  
-#pyuic5.exe -x p1.ui -o p1.py
+Una ves con nuestro archivo MP32.py generado podemos empezar a darle funcionalidad a cada uno de los elementos de nuestra interfaz.
+
+Primero empezamos importando todas las librerías que se utilizaran, siendo las mas importantes PyQt5, Pygame, Eyed3 y Pyrebase:
+`#pyuic5.exe -x p1.ui -o p1.py
 import os
 from PyQt5 import QtGui, QtCore
 #from PyQt5.QtCore import *
@@ -17,8 +19,10 @@ import pygame
 import eyed3
 import pyrebase
 #Imiportamos todas las librearias que utilizaremos
+` 
 
-#seteamos la configuracion para la base de datos
+Posteriormente configuramos los parámetros para la conexión con nuestra base de datos en fiebrase:
+`#seteamos la configuracion para la base de datos
 config = {
     "apiKey": "AIzaSyAYHUhONVse4aLsBPpbSN1URs8KxTNdNgQ",
     "authDomain": "pryecto1-b58cc.firebaseapp.com",
@@ -30,7 +34,8 @@ config = {
     "databaseURL": "https://pryecto1-b58cc-default-rtdb.firebaseio.com",
     }
 firebase = pyrebase.initialize_app(config)
-db = firebase.database()
+db = firebase.database()`
+
 
 #seamos los parametors para el ambiente de nuestra interfaz
 i2c = busio.I2C(SCL, SDA)
