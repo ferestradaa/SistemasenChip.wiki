@@ -3,23 +3,25 @@ Para empezar con esta parte del proyecto, primero ya debemos conta con el archiv
 Una ves con nuestro archivo MP32.py generado podemos empezar a darle funcionalidad a cada uno de los elementos de nuestra interfaz.
 
 Primero empezamos importando todas las librerías que se utilizaran, siendo las mas importantes PyQt5, Pygame, Eyed3 y Pyrebase:
-``#pyuic5.exe -x p1.ui -o p1.py`
-`import os`
-`from PyQt5 import QtGui, QtCore`
-`#from PyQt5.QtCore import *`
-`#from PyQt5.QtGui import *`
-`from board import SCL, SDA`
-`import busio`
-`from PIL import Image, ImageDraw, ImageFont`
-`import adafruit_ssd1306`
-`import time as t`
-`import serial`
-`from MP32 import *`
-`import pygame`
-`import eyed3`
-`import pyrebase`
-`#Imiportamos todas las librearias que utilizaremos`
-``` 
+
+***
+
+#Imiportamos todas las librearias que utilizaremos
+#pyuic5.exe -x p1.ui -o p1.py
+import os
+from PyQt5 import QtGui, QtCore
+#from PyQt5.QtCore import *
+#from PyQt5.QtGui import *
+from board import SCL, SDA
+import busio
+from PIL import Image, ImageDraw, ImageFont
+import adafruit_ssd1306
+import time as t
+import serial
+from MP32 import *
+import pygame
+import eyed3
+import pyrebase
 
 Posteriormente configuramos los parámetros para la conexión con nuestra base de datos en fiebrase.
 La firebase sera la responsable de guardar los datos de la dirección del Mbot, Numero de la canción actual, el numero que es escrito por el teclado matricial , y el estado de los sensores collider y barrier.
