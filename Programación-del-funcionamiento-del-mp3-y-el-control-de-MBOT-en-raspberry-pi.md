@@ -186,62 +186,69 @@ La función stream_handler2 es prácticamente lo mismo que la función stream_ha
                 disp.show()
                 t.sleep(2)
     
-    #estas son las encargadas de checar constante mente por cambios de los detos de los sensores de barrier y collision
-    my_stream1 = db.child("Collision").stream(stream_handler1)
-    my_stream2 = db.child("Barrier").stream(stream_handler2)
+Ahora estas líneas de código son las que están checando constantemente por cambios en las variables de "Barrier" y "Collision" de la firebase, y cuando detecta un cambio en el valor se manda a su respectivo stream_handeler.
+
+        #estas son las encargadas de checar constante mente por cambios de los detos de los sensores de barrier y collision
+        my_stream1 = db.child("Collision").stream(stream_handler1)
+        my_stream2 = db.child("Barrier").stream(stream_handler2)
     
-    #funcion para el boton de play    
-    def P(self):
-        #obtenemos el numero de nuestra casilla de numero de cancion de la interfaz
-        NC = int (self.NumC.text())
-        #si el dato en nuestra casilla de la interfaz es mayor a cero cargamos la cancion con el numero ingresado
-        if NC > 0:
-            #caragamos la cancion al mixer
-            pygame.mixer.music.load("100 canciones/track"+ str(NC) +".mp3")
-            audiofile = eyed3.load("100 canciones/track"+ str(NC) +".mp3")
-            #actualizamo el numero de cancion en la firebase
-            firebase = pyrebase.initialize_app(config)
-            db = firebase.database()
-            upload= db.child("Cancion").set(NC)
-        #si el numero de nuestra casilla de la interfas es 0 descargamos el numero que tengamos en la firebase
-        else:
-            #llamamos el dato canion de la firebase
-            firebase = pyrebase.initialize_app(config)
-            db = firebase.database()
-            m= db.child("Cancion").get()
-            mc= m.val()
-            #acualizamos el dato en la interfaz
-            self.NumC.setText(str(mc))
-            #cargamos la cancion en la mixer
-            pygame.mixer.music.load("100 canciones/track"+ str(mc) +".mp3")
-            audiofile = eyed3.load("100 canciones/track"+ str(mc) +".mp3")
+Esta función es para el playButton, esta primero verifica que numero ha sido ingresado en la casilla de NumC de la interfaz, si el numero es mayor a 0 esta cargara la canción que le corresponda el numero y actualizara el dato "Cancion" de la firebase con el nuevo numero de canción. Pero si el numero es 0, se llamara al dato que este almacenado en "Matrix" de la base de dato este será el dato que es ingresado por el teclado matricial en el mbot, y después se actualiza el dato en la variable "Cancion" y se carga al mixer.
+Posterior a esto se pone play y se obtienen los datos de la canción que este cargada en el momento y se mandan tanto al display y al lineEdit de la interfaz.
+
+        #funcion para el boton de play    
+        def P(self):
+            #obtenemos el numero de nuestra casilla de numero de cancion de la interfaz
+            NC = int (self.NumC.text())
+            #si el dato en nuestra casilla de la interfaz es mayor a cero cargamos la cancion con el numero ingresado
+            if NC > 0:
+                #caragamos la cancion al mixer
+                pygame.mixer.music.load("100 canciones/track"+ str(NC) +".mp3")
+                audiofile = eyed3.load("100 canciones/track"+ str(NC) +".mp3")
+               #actualizamo el numero de cancion en la firebase
+                firebase = pyrebase.initialize_app(config)
+                db = firebase.database()
+                upload= db.child("Cancion").set(NC)
+            #si el numero de nuestra casilla de la interfas es 0 descargamos el numero que tengamos en la firebase
+            else:
+                #llamamos el dato canion de la firebase
+                firebase = pyrebase.initialize_app(config)
+                db = firebase.database()
+                m= db.child("Cancion").get()
+                mc= m.val()
+                #acualizamos el dato en la interfaz
+                self.NumC.setText(str(mc))
+                #cargamos la cancion en la mixer
+                pygame.mixer.music.load("100 canciones/track"+ str(mc) +".mp3")
+                audiofile = eyed3.load("100 canciones/track"+ str(mc) +".mp3")
         
-        #le damos play
-        pygame.mixer.music.play()
+            #le damos play
+            pygame.mixer.music.play()
         
-        #obtenemos los datos de la cancion por su metadata
-        title = str(audiofile.tag.title)
-        artist = str(audiofile.tag.artist)
-        album = str(audiofile.tag.album)
+            #obtenemos los datos de la cancion por su metadata
+            title = str(audiofile.tag.title)
+            artist = str(audiofile.tag.artist)
+            album = str(audiofile.tag.album)
         
-        #creamos una nueva imagen para el display
-        image = Image.new('1', (128, 64))
-        width = disp.width
-        height = disp.height
-        image = Image.new('1', (width, height))
-        draw = ImageDraw.Draw(image)
-        font = ImageFont.load_default()
-        draw.rectangle((100,100,width,height), outline=100, fill=255)
-        #mandamos los datos de la cancion
-        draw.text((15, 16), "Suena "+ title + "\nPor " + artist + "\nDel album " + album, font=font, fill=255)
-        # Muestra Texto
-        disp.image(image)
-        disp.show()
-        t.sleep(2)
+            #creamos una nueva imagen para el display
+            image = Image.new('1', (128, 64))
+            width = disp.width
+            height = disp.height
+            image = Image.new('1', (width, height))
+            draw = ImageDraw.Draw(image)
+            font = ImageFont.load_default()
+            draw.rectangle((100,100,width,height), outline=100, fill=255)
+            #mandamos los datos de la cancion
+            draw.text((15, 16), "Suena "+ title + "\nPor " + artist + "\nDel album " + album, font=font, fill=255)
+            # Muestra Texto
+            disp.image(image)
+            disp.show()
+            t.sleep(2)
         
-        #tambien mandamos las datos de la cancion a la interfaz
-        self.lineEdit.setText("Suena "+ title + " por " + artist + " del album " + album)
+            #tambien mandamos las datos de la cancion a la interfaz
+            self.lineEdit.setText("Suena "+ title + " por " + artist + " del album " + album)
         
+
+
     #funcion para el boton de pausa
     def Pa(self):
         #si hay una cancion tocando ponemos pause
