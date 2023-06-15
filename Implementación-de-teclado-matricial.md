@@ -1,1 +1,0 @@
-[Implementación de teclado matricial](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
