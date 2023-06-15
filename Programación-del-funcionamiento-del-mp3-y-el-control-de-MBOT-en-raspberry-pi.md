@@ -23,6 +23,8 @@ import pygame
 import eyed3
 import pyrebase
 
+***
+
 Posteriormente configuramos los parámetros para la conexión con nuestra base de datos en fiebrase.
 La firebase sera la responsable de guardar los datos de la dirección del Mbot, Numero de la canción actual, el numero que es escrito por el teclado matricial , y el estado de los sensores collider y barrier.
 
