@@ -116,10 +116,10 @@ void setup_wifi() {
 ```
 ### 4. Funciones
 
-Esta primera función se encarga de leer de la base de datos el child que pertence al string de la dirección que seguirá el Mbot. Con el fin de comprobar su conexión al momento de cargar código a la placa, se manda a imprimir a través del monitor serial 
+Esta primera función se encarga de leer de la base de datos el child que pertenece al string de la dirección que seguirá el Mbot. Con el fin de comprobar su conexión al momento de cargar código a la placa, se manda a imprimir a través del monitor esta lectura de la base de datos hasta que se intercambie la conexión serial con el UART2. En la sección del loop es de mucha importancia el orden en que son llamadas las funciones generales ya que de esta manera se organizan para mandarse a la base de datos o escribirse, además de que se evitan lecturas erróneas o dispersas. 
 
 ```ino
-void direccion(){
+void direccion(){ //lectura de dirreccion para mbot
     if (Firebase.RTDB.getString(&fbdo, "Direction")){
       direc = fbdo.stringData(); 
       Serial.print(direc);      
@@ -127,34 +127,34 @@ void direccion(){
 }
 ```
 ```ino
-void matrix (){
+void matrix (){ //funcion para leer numero de 2 digitos del teclado matricial 
   char key = keypad.getKey();
 
   if (key != NO_KEY) {
-    // Check if key is a digit
+    // revisa si hay un digito
     if (key >= '0' && key <= '9') {
-      // Store the digit in the input number array
+      // se almacena el digito en el arreglo
       inputNumber[currentIndex] = key;
       
-      // Increment the current index
+      // se incrementa el contador de indice
       currentIndex++;
       
-      // Check if all digits have been entered
+      // revisa si los 2 digitos han sido ingresados
       if (currentIndex >= 2) {
-        // Convert the input number to an integer
+        // convierte el carcter a int
          number = atoi(inputNumber);
        
-        // Reset the current index and input number array
+        // se reinicia el contador
         currentIndex = 0;
         memset(inputNumber, 0, sizeof(inputNumber));
       }
     }
   }
 
-  Firebase.RTDB.setInt(&fbdo, "Cancion", number); 
+  Firebase.RTDB.setInt(&fbdo, "Cancion", number); //se sube a la base de datos el numero leido 
 }
 
-void barrier(){
+void barrier(){ //se lee del puerto serial el valor que arrojan los sensores
     barr = Serial.read(); 
     Firebase.RTDB.setInt(&fbdo, "Barrier", barr); 
 }
@@ -164,12 +164,14 @@ void collision(){
     Firebase.RTDB.setInt(&fbdo, "Collision", coll);
 }
 ```
+### 4. Loop
+***
+
 ```ino
 void loop() {
-  //matrix(); 
-  if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis >100 || sendDataPrevMillis == 0)) {
+  if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis >100 || sendDataPrevMillis == 0)) { //verifica si la cominicación con la base es correcta
       sendDataPrevMillis = millis();
-      direccion(); 
+      direccion(); //llamado de funciones en orden correspondiente
       collision(); 
       barrier(); 
       matrix(); 
