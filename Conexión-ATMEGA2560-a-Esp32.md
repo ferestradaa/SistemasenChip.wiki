@@ -9,4 +9,4 @@ Mega (desconecte previamente el sensor óptico).
 conexiones mostradas en la siguiente figura (requiere jumpers hembra-hembra [TX & RX] y
 hembra-macho [+5V & GND])
 
-blob:https://web.whatsapp.com/e05c6043-fb8b-46c5-ba56-d53b0ff0bd84
+![image](https://github.com/ferestradaa/SistemasenChip/assets/101828467/9a37795e-ecef-47e7-a5d8-3808e954afcf)
