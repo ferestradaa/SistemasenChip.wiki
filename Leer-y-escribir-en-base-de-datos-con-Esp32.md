@@ -67,6 +67,7 @@ byte pin_column[COLUMN_NUM] = {12, 26, 14, 15};   // GIOP12, GIOP26, GIOP14, GIO
 Keypad keypad = Keypad( makeKeymap(keys), pin_rows, pin_column, ROW_NUM, COLUMN_NUM ); //almacenar datos para construir matriz
 
 ```
+***
 ### 2. Setup 
 Para este programa lo único que se requiere es establecer la velocidad del serial a 9600 baudios y posteriormente mandar a llamar a la función que conecta a internet al microcontrolador.  
 ```ino
@@ -78,6 +79,7 @@ void setup() {
 
 }
 ```
+***
 ### 3. Setup Wifi
 
 Como ya se ha visto esta función conecta al esp32 a la red inalambrica colocada en lineas anteriores. Con el fin de verificar que la placa se ha conectado a internet exitosamente, mientras esto no suceda, el programa imprimirá "." hasta que se complete la acción. 
@@ -114,7 +116,8 @@ void setup_wifi() {
   Firebase.reconnectWiFi(true);
 }
 ```
-### 4. Funciones
+***
+### 4. Funciones generales
 
 Esta primera función se encarga de leer de la base de datos el child que pertenece al string de la dirección que seguirá el Mbot. Con el fin de comprobar su conexión al momento de cargar código a la placa, se manda a imprimir a través del monitor esta lectura de la base de datos hasta que se intercambie la conexión serial con el UART2. En la sección del loop es de mucha importancia el orden en que son llamadas las funciones generales ya que de esta manera se organizan para mandarse a la base de datos o escribirse, además de que se evitan lecturas erróneas o dispersas. 
 
@@ -164,8 +167,9 @@ void collision(){
     Firebase.RTDB.setInt(&fbdo, "Collision", coll);
 }
 ```
-### 4. Loop
 ***
+### 4. Loop
+El loop se encarga de verificar si la conexión a la base de datos es correcta y posteriormente manda a llamar a las funciones de lectura y escritura en un determinado orden, esto con el fin de recibir los datos de manera adecuada. 
 
 ```ino
 void loop() {
