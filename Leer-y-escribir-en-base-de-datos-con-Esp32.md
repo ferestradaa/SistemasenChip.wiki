@@ -182,3 +182,8 @@ void loop() {
   }
 }
 ```
+***
+### 5. Diseño de base datos
+Se presentan las variables que se leen y escriben por parte del Mbot, esp32 y python. 
+
+![image](https://github.com/ferestradaa/SistemasenChip/assets/101828467/2b0ec6bc-5f66-4903-a316-8a80459f5e8e)
