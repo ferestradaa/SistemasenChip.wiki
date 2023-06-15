@@ -1,4 +1,6 @@
+Para empezar con esta parte del proyecto, primero ya debemos conta con el archivo de la interfaz que en nuestro caso se llamaba mp32.py este archivo fue generando utilizando pyuic5, esto nos permitió convertir el archivo mp32.ui que fue generando utilizando QT Designer todo lo relacionado a esto lo puede encontrar en la sección "[Diseño de reproductor de música](https://github.com/ferestradaa/SistemasenChip/wiki/Dise%C3%B1o-de-reproductor-de-m%C3%BAsica)" dentro de esta wiki.
 
+  
 #pyuic5.exe -x p1.ui -o p1.py
 import os
 from PyQt5 import QtGui, QtCore
