@@ -1,0 +1,12 @@
+***
+Para realizar la conexión del Arduino Mega al Esp32 se estará usando un protocolo de comunicación serial UART2. A diferencia del protocolo convencional, que implica la conexión por cable de datos y la configuración de un COM, este protocolo se encarga de transmitir y recibir datos a través de los puertos RX y TX de ambos microcontroladores. 
+
+Para realizar la conexión al Mbot: 
+1. Con ayuda de una llave Allen, retire los tornillos que sujetan la tapa superior del robot mBot
+Mega (desconecte previamente el sensor óptico).
+
+2. Una vez retirada la tapa y con la tarjeta de control descubierta, con el robot apagado, realice las
+conexiones mostradas en la siguiente figura (requiere jumpers hembra-hembra [TX & RX] y
+hembra-macho [+5V & GND])
+
+blob:https://web.whatsapp.com/e05c6043-fb8b-46c5-ba56-d53b0ff0bd84
