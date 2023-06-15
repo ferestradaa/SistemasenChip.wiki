@@ -51,6 +51,7 @@ MeCollisionSensor collision_66(66);
 
 ```
 ### 2. Setup 
+***
 
 Se declaran los puertos a utilizar para inicializar USART, accionar los motores del Mbot y controlar el PWM. Además, dado el esquema que debe seguir un programa basado en FreeRtos, es sumamente importante indicar la creación de tareas. Para este caso, se han creado 2 tareas, una para leer constantemente los valores ingresados por el puerto serial en relación a los motores del Mbot y otra para leer el estado de los sensores. 
 
@@ -94,6 +95,7 @@ void setup() {
 }
 ```
 ### 3. Funciones generales
+***
 Se agregan las funciones para activar motores en función de la dirección del movimiento. Se activan distintos pines dentro del puerto correspondiente para realizar el movimiento deseado de las llantas. 
 
 ```ino
