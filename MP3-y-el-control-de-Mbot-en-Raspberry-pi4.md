@@ -2,7 +2,7 @@
 ### Introducción
 Para empezar con esta parte del proyecto, primero ya debemos contar con el archivo de la interfaz que en nuestro caso se llamaba mp32.py este archivo fue generado utilizando pyuic5, esto nos permitió convertir el archivo mp32.ui que fue generando utilizando QT Designer todo lo relacionado a esto lo puede encontrar en la sección "[Diseño de reproductor de música](https://github.com/ferestradaa/SistemasenChip/wiki/Dise%C3%B1o-de-reproductor-de-m%C3%BAsica)" dentro de esta wiki.
 
-Una ves con nuestro archivo MP32.py generado podemos empezar a darle funcionalidad a cada uno de los elementos de nuestra interfaz.
+Una vez con nuestro archivo MP32.py creado podemos empezar a darle funcionalidad a cada uno de los elementos de nuestra interfaz.
 
 Primero empezamos importando todas las librerías que se utilizaran, siendo las mas importantes PyQt5, Pygame, Eyed3 y Pyrebase:
 
@@ -27,7 +27,7 @@ Primero empezamos importando todas las librerías que se utilizaran, siendo las 
 
 ```
 Posteriormente configuramos los parámetros para la conexión con nuestra base de datos en fiebrase.
-La firebase sera la responsable de guardar los datos de la dirección del Mbot, Numero de la canción actual, el numero que es escrito por el teclado matricial , y el estado de los sensores collider y barrier.
+La firebase será la responsable de guardar los datos de la dirección del Mbot, número de la canción actual, el número que es escrito por el teclado matricial , y el estado de los sensores collision y barrier.
 ```py
     #seteamos la configuracion para la base de datos
     config = {
@@ -60,7 +60,7 @@ Después creamos la clase que contendrá todas las funciones que le darán funci
     #creamos la clase que contendra todo nuestro codigo principal
     class Ui_MainWindow(QtWidgets.QMainWindow,Ui_MainWindow):
 ```
-La primera función dentro de nuestra clase es la que hara las conecciones entre los botones de la interfaz y las funciones de cada uno de estos, por ejemlo, el "PlayButton" esta conectado con la función "P", esto hará que cada que presionemos el botón de play la función "P" tomara efecto.
+La primera función dentro de nuestra clase es la que hara las conexiones entre los botones de la interfaz y las funciones de cada uno de estos, por ejemlo, el "PlayButton" esta conectado con la función "P", esto hará que cada que presionemos el botón de play la función "P" tomará efecto.
 ```py
         #conectamos lo botones de la interfaz con las funciones que cada uno va a realizar
         def __init__(self, *args, **kwargs):
@@ -76,7 +76,7 @@ La primera función dentro de nuestra clase es la que hara las conecciones entre
             self.detener_button.clicked.connect(self.detener)
 ```
 
-Dentro de esta misma función, escribimos un ciclo for el cual leerá la metadata de las 100, la metadata es la que contiene en nombre de la canción, el artista que la compuso y el álbum en el que salió, estos datos son escritos en el textBrowser de la interfaz para que el usuario pueda ver las canciones disponibles y que numero le corresponde a cada una. 
+Dentro de esta misma función, escribimos un ciclo for el cual leerá la metadata de las 100. La metadata contiene en nombre de la canción, el artista que la compuso y el álbum en el que salió. Estos datos son escritos en el textBrowser de la interfaz para que el usuario pueda ver las canciones disponibles y que número le corresponde a cada una. 
 ```py
             #leemos las 100 canciones guardadas
             for i in range (1,101):
