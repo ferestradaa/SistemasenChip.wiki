@@ -247,59 +247,65 @@ Posterior a esto se pone play y se obtienen los datos de la canción que este ca
             #tambien mandamos las datos de la cancion a la interfaz
             self.lineEdit.setText("Suena "+ title + " por " + artist + " del album " + album)
         
+La siguiente función es para el botón de pausa, esta primero verifica si hay una canción tocando con la función del mixer `get_busy`, si esta es true se pone pause, pero si es false se pone unpause, por que se entiende que la canción ya esta en pausa
 
-
-    #funcion para el boton de pausa
-    def Pa(self):
-        #si hay una cancion tocando ponemos pause
-        if pygame.mixer.music.get_busy() == True:
-            pygame.mixer.music.pause()
-        #pero si no hay una cancion toando ponemos unpause
-        else:
-            pygame.mixer.music.unpause()
+        #funcion para el botón de pausa
+        def Pa(self):
+            #si hay una canción tocando ponemos pause
+            if pygame.mixer.music.get_busy() == True:
+                pygame.mixer.music.pause()
+            #pero si no hay una canción tocando ponemos unpause
+            else:
+                pygame.mixer.music.unpause()
     
-    #funcion para el boton de stop
-    def S(self):
-        #paramos la cancion
-        pygame.mixer.music.stop()
-        
-    #funcion para el bonton de adlante del mbot
-    def adelante(self):
-        #actualizamos el dato direccion de la firebase con una f
-        firebase = pyrebase.initialize_app(config)
-        db = firebase.database()
-        upload= db.child("Direction").set("f")
+La función "S" es la encarga de detener la canción cuando el botón de stop sea presionado
 
-    #funcion para el bonton de atras del mbot
-    def atras(self):
-        #actualizamos el dato direccion de la firebase con una b
-        firebase = pyrebase.initialize_app(config)
-        db = firebase.database()
-        upload= db.child("Direction").set("b")
+        #funcion para el boton de stop
+        def S(self):
+            #paramos la cancion
+            pygame.mixer.music.stop()
+       
+Las ultimas 5 funciones (adelante, atrás, derecha, izquierda, detener) son muy parecidas ya que estas son las encargadas de actualizar el dato de la firebase "Direccion", dependiendo del boton que sea preciando se manda una "f" (forward) para avanzar, una "b" (backwards) para retroceder, una "l" (left) para ir a la izquierda, una "r" (right) para ir a la derecha, y una "s" (stop) para detenerse.
+ 
+        #funcion para el bonton de adlante del mbot
+        def adelante(self):
+            #actualizamos el dato direccion de la firebase con una f
+            firebase = pyrebase.initialize_app(config)
+            db = firebase.database()
+            upload= db.child("Direction").set("f")
+
+        #funcion para el bonton de atras del mbot
+        def atras(self):
+           #actualizamos el dato direccion de la firebase con una b
+            firebase = pyrebase.initialize_app(config)
+            db = firebase.database()
+           upload= db.child("Direction").set("b")
     
-    #funcion para el bonton de izquierda del mbot
-    def izquierda(self):
-        #actualizamos el dato direccion de la firebase con una l
-        firebase = pyrebase.initialize_app(config)
-        db = firebase.database()
-        upload= db.child("Direction").set("l")
+        #funcion para el bonton de izquierda del mbot
+        def izquierda(self):
+            #actualizamos el dato direccion de la firebase con una l
+            firebase = pyrebase.initialize_app(config)
+            db = firebase.database()
+            upload= db.child("Direction").set("l")
 
-    #funcion para el bonton de derecha del mbot
-    def derecha(self):
-        #actualizamos el dato direccion de la firebase con una r
-        firebase = pyrebase.initialize_app(config)
-        db = firebase.database()
-        upload= db.child("Direction").set("r")
+        #funcion para el bonton de derecha del mbot
+        def derecha(self):
+            #actualizamos el dato direccion de la firebase con una r
+            firebase = pyrebase.initialize_app(config)
+            db = firebase.database()
+            upload= db.child("Direction").set("r")
 
-    #funcion para el bonton de detener del mbot
-    def detener(self):
-        #actualizamos el dato direccion de la firebase con una s
-        firebase = pyrebase.initialize_app(config)
-        db = firebase.database()
-        upload= db.child("Direction").set("s")
+        #funcion para el bonton de detener del mbot
+        def detener(self):
+            #actualizamos el dato direccion de la firebase con una s
+            firebase = pyrebase.initialize_app(config)
+            db = firebase.database()
+            upload= db.child("Direction").set("s")
 
-if __name__ == "__main__":
-    app = QtWidgets.QApplication([])
-    window = Ui_MainWindow()
-    window.show()
-    app.exec_()
+Y por ultimo este if inicializa la interfaz cuando el código es ejecutado.
+
+    if __name__ == "__main__":
+        app = QtWidgets.QApplication([])
+        window = Ui_MainWindow()
+        window.show()
+        app.exec_()
