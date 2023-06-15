@@ -6,6 +6,11 @@ En esta página se documenta la creación de la base de datos como método inter
 
 Para más información acerca de como crear y configurar una base de datos usando Firebase, utilice la documentación de esta [wiki](https://github.com/ferestradaa/RetoIOT/wiki/Crear-una-base-de-datos-en-Firebase)
 
+
+*** 
+### 1. Importar librerías
+
+Como en casos anteriores, con el fin de lograr que el Esp32 se conecte a una red inalambrica, es necesario incluir las siguientes librerías. Nótese que se incluye _<Keypad.h>_ . Esta destinada al uso del teclado matricial de una manera más sencilla. Puede acceder a este [enlace](https://playground.arduino.cc/Code/Keypad/) para descargar el zip e incluirlo en el IDE de manera manual. 
 ```ino
 #include <WiFi.h>
 #include <PubSubClient.h>
