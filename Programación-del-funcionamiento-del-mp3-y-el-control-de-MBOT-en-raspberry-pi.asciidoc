@@ -4,9 +4,7 @@ Una ves con nuestro archivo MP32.py generado podemos empezar a darle funcionalid
 
 Primero empezamos importando todas las librerías que se utilizaran, siendo las mas importantes PyQt5, Pygame, Eyed3 y Pyrebase:
 
-***
-
-#Imiportamos todas las librearias que utilizaremos
++#Imiportamos todas las librearias que utilizaremos
 #pyuic5.exe -x p1.ui -o p1.py
 import os
 from PyQt5 import QtGui, QtCore
@@ -21,9 +19,7 @@ import serial
 from MP32 import *
 import pygame
 import eyed3
-import pyrebase
-
-***
+import pyrebase+
 
 Posteriormente configuramos los parámetros para la conexión con nuestra base de datos en fiebrase.
 La firebase sera la responsable de guardar los datos de la dirección del Mbot, Numero de la canción actual, el numero que es escrito por el teclado matricial , y el estado de los sensores collider y barrier.
