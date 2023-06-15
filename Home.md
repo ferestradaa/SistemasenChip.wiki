@@ -1,7 +1,11 @@
 # Diseño de sistemas en chip
 
 ***
+¿De qué se trata el proyecto? 
 
+El reto para esta unidad de formación consiste en desarrollar un entorno de entretenimiento acompañado del control por internet de un robot modelo Mbot. Se involucra el uso de 3 distintos microcontroladores para enlazarlos entre sí y crear el producto final: esp32, arduino Mega, raspberry pi4. El esp332 se conectará a una red inalámbrica 
+
+***
 ## Índice
 * [Control de motores de Mbot con C](https://github.com/ferestradaa/SistemasenChip/wiki/Control-de-motores-de-Mbot-con-C)
 * [Leer y escribir en base de datos](https://github.com/ferestradaa/SistemasenChip/wiki/Leer-y-escribir-en-base-de-datos-con-Esp32)
