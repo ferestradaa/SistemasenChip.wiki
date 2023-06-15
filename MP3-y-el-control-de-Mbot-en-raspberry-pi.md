@@ -1,9 +1,12 @@
-
+***
+### Introducción
 Para empezar con esta parte del proyecto, primero ya debemos conta con el archivo de la interfaz que en nuestro caso se llamaba mp32.py este archivo fue generando utilizando pyuic5, esto nos permitió convertir el archivo mp32.ui que fue generando utilizando QT Designer todo lo relacionado a esto lo puede encontrar en la sección "[Diseño de reproductor de música](https://github.com/ferestradaa/SistemasenChip/wiki/Dise%C3%B1o-de-reproductor-de-m%C3%BAsica)" dentro de esta wiki.
 
 Una ves con nuestro archivo MP32.py generado podemos empezar a darle funcionalidad a cada uno de los elementos de nuestra interfaz.
 
 Primero empezamos importando todas las librerías que se utilizaran, siendo las mas importantes PyQt5, Pygame, Eyed3 y Pyrebase:
+
+```py
 
     #Imiportamos todas las librearias que utilizaremos
     #pyuic5.exe -x p1.ui -o p1.py
@@ -22,9 +25,10 @@ Primero empezamos importando todas las librerías que se utilizaran, siendo las 
     import eyed3
     import pyrebase
 
+```
 Posteriormente configuramos los parámetros para la conexión con nuestra base de datos en fiebrase.
 La firebase sera la responsable de guardar los datos de la dirección del Mbot, Numero de la canción actual, el numero que es escrito por el teclado matricial , y el estado de los sensores collider y barrier.
-
+```py
     #seteamos la configuracion para la base de datos
     config = {
         "apiKey": "AIzaSyAYHUhONVse4aLsBPpbSN1URs8KxTNdNgQ",
@@ -38,23 +42,26 @@ La firebase sera la responsable de guardar los datos de la dirección del Mbot, 
         }
     firebase = pyrebase.initialize_app(config)
     db = firebase.database()`
+```
+
 
 Ahora podemos empezar con la configuración de nuestra interfaz. Primero debemos crear el ambiente en el cual la interfaz se ejecutara.
-
+```py
     #seteamos los parametros para el ambiente de nuestra interfaz
     i2c = busio.I2C(SCL, SDA)
     disp = adafruit_ssd1306.SSD1306_I2C(128, 64, i2c)
     disp.fill(0)
     disp.show()
     j = 1
+```
 
-Posteriormente creamos la clase que contendrá todas las funciones que le darán funcionalidad a los botones.
-
+Después creamos la clase que contendrá todas las funciones que le darán funcionalidad a los botones.
+```py
     #creamos la clase que contendra todo nuestro codigo principal
     class Ui_MainWindow(QtWidgets.QMainWindow,Ui_MainWindow):
-
+```
 La primera función dentro de nuestra clase es la que hara las conecciones entre los botones de la interfaz y las funciones de cada uno de estos, por ejemlo, el "PlayButton" esta conectado con la función "P", esto hará que cada que presionemos el botón de play la función "P" tomara efecto.
-
+```py
         #conectamos lo botones de la interfaz con las funciones que cada uno va a realizar
         def __init__(self, *args, **kwargs):
             QtWidgets.QMainWindow.__init__(self, *args, **kwargs)
@@ -67,9 +74,10 @@ La primera función dentro de nuestra clase es la que hara las conecciones entre
             self.izquierda_button.clicked.connect(self.izquierda)
             self.derecha_button.clicked.connect(self.derecha)
             self.detener_button.clicked.connect(self.detener)
+```
 
 Dentro de esta misma función, escribimos un ciclo for el cual leerá la metadata de las 100, la metadata es la que contiene en nombre de la canción, el artista que la compuso y el álbum en el que salió, estos datos son escritos en el textBrowser de la interfaz para que el usuario pueda ver las canciones disponibles y que numero le corresponde a cada una. 
-
+```py
             #leemos las 100 canciones guardadas
             for i in range (1,101):
                 audiofile = eyed3.load("100 canciones/track"+ str(i) +".mp3")
@@ -79,15 +87,16 @@ Dentro de esta misma función, escribimos un ciclo for el cual leerá la metadat
                 numi = str(i)
                 tex = numi +" | "+ title +" | "+ artist +" | "+ album  
                 self.textBrowser.append(tex)
-                
+  ```              
 Antes de empezar a escribir las funciones de cada uno de nuestros botones primero debemos inicializar la mixer de pyGame.
-
+```py
         #inisializamos pygame mixer para la musica
         pygame.mixer.init() 
+```
 Las siguientes dos funciones son las encargadas de cambiar la canción cuando uno de los sensores Barrier y/o Collicion son activados.
 
 La funcion stream_handler1 es la encargada de verificar si el sensor de Collision se activa, en este caso primero llama el dato "Collicion" de la firebase y con la ayuda de un if verifica si el dato es un 3, si el dato es un 3 esto significa que el sensor ah sido activado, por lo que llama el dato "Cancion" de la base de datos y le resta 1 para posterior mente actualizar "Cancion" con el numero resultante, posteriormente cargamos la cancion al mixer y le damos play para empezar la reproducción. Y por ultimo obtenemos los datos de la canción actual por medio de la metadata y los mandamos al display.
-
+```py
         #funcion si el sensor de colider es acctivado
         def stream_handler1(message):
             #mandamos a llamar el dato collicion de la firebase
@@ -135,9 +144,9 @@ La funcion stream_handler1 es la encargada de verificar si el sensor de Collisio
                 disp.image(image)
                 disp.show()
                 t.sleep(2)
-
+```
 La función stream_handler2 es prácticamente lo mismo que la función stream_handler1, solo que esta es la responsable de corroborar que el sensor barrier es activado, esto es llamando el dato "Barrier" y verificando si el dato obtenido es un 1, si esto es correcto sucede lo mismo que la funcion anterior solo que aquí envés de restarle 1, se le suma 1 al numero de canción actual.
-            
+```py    
         # funcion si el sensor de barrier es activado
         def stream_handler2(message):
             # llamamos el dato de barrier de la firebase
@@ -186,16 +195,16 @@ La función stream_handler2 es prácticamente lo mismo que la función stream_ha
                 disp.image(image)
                 disp.show()
                 t.sleep(2)
-    
+```    
 Ahora estas líneas de código son las que están checando constantemente por cambios en las variables de "Barrier" y "Collision" de la firebase, y cuando detecta un cambio en el valor se manda a su respectivo stream_handeler.
-
+```py
         #estas son las encargadas de checar constante mente por cambios de los detos de los sensores de barrier y collision
         my_stream1 = db.child("Collision").stream(stream_handler1)
         my_stream2 = db.child("Barrier").stream(stream_handler2)
-    
+ ```  
 Esta función es para el playButton, esta primero verifica que numero ha sido ingresado en la casilla de NumC de la interfaz, si el numero es mayor a 0 esta cargara la canción que le corresponda el numero y actualizara el dato "Cancion" de la firebase con el nuevo numero de canción. Pero si el numero es 0, se llamara al dato que este almacenado en "Matrix" de la base de dato este será el dato que es ingresado por el teclado matricial en el mbot, y después se actualiza el dato en la variable "Cancion" y se carga al mixer.
 Posterior a esto se pone play y se obtienen los datos de la canción que este cargada en el momento y se mandan tanto al display y al lineEdit de la interfaz.
-
+```py
         #funcion para el boton de play    
         def P(self):
             #obtenemos el numero de nuestra casilla de numero de cancion de la interfaz
@@ -247,9 +256,9 @@ Posterior a esto se pone play y se obtienen los datos de la canción que este ca
         
             #tambien mandamos las datos de la cancion a la interfaz
             self.lineEdit.setText("Suena "+ title + " por " + artist + " del album " + album)
-        
+```        
 La siguiente función es para el botón de pausa, esta primero verifica si hay una canción tocando con la función del mixer `get_busy`, si esta es true se pone pause, pero si es false se pone unpause, por que se entiende que la canción ya esta en pausa
-
+```py
         #funcion para el botón de pausa
         def Pa(self):
             #si hay una canción tocando ponemos pause
@@ -258,16 +267,16 @@ La siguiente función es para el botón de pausa, esta primero verifica si hay u
             #pero si no hay una canción tocando ponemos unpause
             else:
                 pygame.mixer.music.unpause()
-    
+```    
 La función "S" es la encarga de detener la canción cuando el botón de stop sea presionado
-
+py```
         #funcion para el boton de stop
         def S(self):
             #paramos la cancion
             pygame.mixer.music.stop()
-       
+```    
 Las ultimas 5 funciones (adelante, atrás, derecha, izquierda, detener) son muy parecidas ya que estas son las encargadas de actualizar el dato de la firebase "Direccion", dependiendo del boton que sea preciando se manda una "f" (forward) para avanzar, una "b" (backwards) para retroceder, una "l" (left) para ir a la izquierda, una "r" (right) para ir a la derecha, y una "s" (stop) para detenerse.
- 
+ ```py
         #funcion para el bonton de adlante del mbot
         def adelante(self):
             #actualizamos el dato direccion de la firebase con una f
@@ -302,11 +311,12 @@ Las ultimas 5 funciones (adelante, atrás, derecha, izquierda, detener) son muy 
             firebase = pyrebase.initialize_app(config)
             db = firebase.database()
             upload= db.child("Direction").set("s")
-
+```
 Y por ultimo este if inicializa la interfaz cuando el código es ejecutado.
-
+py```
     if __name__ == "__main__":
         app = QtWidgets.QApplication([])
         window = Ui_MainWindow()
         window.show()
         app.exec_()
+```
