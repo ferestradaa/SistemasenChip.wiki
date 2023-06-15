@@ -269,7 +269,7 @@ La siguiente función es para el botón de pausa, esta primero verifica si hay u
                 pygame.mixer.music.unpause()
 ```    
 La función "S" es la encarga de detener la canción cuando el botón de stop sea presionado
-py```
+```py
         #funcion para el boton de stop
         def S(self):
             #paramos la cancion
