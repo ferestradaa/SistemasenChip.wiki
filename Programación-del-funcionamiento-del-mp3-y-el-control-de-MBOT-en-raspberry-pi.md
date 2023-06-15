@@ -52,7 +52,8 @@ Posteriormente creamos la clase que contendrá todas las funciones que le darán
     #creamos la clase que contendra todo nuestro codigo principal
     class Ui_MainWindow(QtWidgets.QMainWindow,Ui_MainWindow):
 
-La primera función dentro de nuestra clase es la que hara las conecciones entre los botones de la linterfaz y las funciones de cada uno de estos, por ejemlo, el "PlayButton" esta conectado con la funcion "P"
+La primera función dentro de nuestra clase es la que hara las conecciones entre los botones de la interfaz y las funciones de cada uno de estos, por ejemlo, el "PlayButton" esta conectado con la función "P", esto hará que cada que presionemos el botón de play la función "P" tomara efecto.
+
         #conectamos lo botones de la interfaz con las funciones que cada uno va a realizar
         def __init__(self, *args, **kwargs):
             QtWidgets.QMainWindow.__init__(self, *args, **kwargs)
@@ -65,116 +66,125 @@ La primera función dentro de nuestra clase es la que hara las conecciones entre
             self.izquierda_button.clicked.connect(self.izquierda)
             self.derecha_button.clicked.connect(self.derecha)
             self.detener_button.clicked.connect(self.detener)
-        
-        #leemos las 100 canciones guardadas
-        for i in range (1,101):
-            audiofile = eyed3.load("100 canciones/track"+ str(i) +".mp3")
-            title = str(audiofile.tag.title)
-            artist = str(audiofile.tag.artist)
-            album = str(audiofile.tag.album)
-            numi = str(i)
-            tex = numi +" | "+ title +" | "+ artist +" | "+ album  
-            self.textBrowser.append(tex)
-            
-    #inisializamos pygame mixer para la musica
-    pygame.mixer.init() 
 
-    #funcion si el sensor de colider es acctivado
-    def stream_handler1(message):
-        #mandamos a llamar el dato collicion de la firebase
-        firebase = pyrebase.initialize_app(config)
-        db = firebase.database()
-        c = db.child("Collision").get()
-        co = c.val()
+Dentro de esta misma función, escribimos un ciclo for el cual leerá la metadata de las 100, la metadata es la que contiene en nombre de la canción, el artista que la compuso y el álbum en el que salió, estos datos son escritos en el textBrowser de la interfaz para que el usuario pueda ver las canciones disponibles y que numero le corresponde a cada una. 
+
+            #leemos las 100 canciones guardadas
+            for i in range (1,101):
+                audiofile = eyed3.load("100 canciones/track"+ str(i) +".mp3")
+                title = str(audiofile.tag.title)
+                artist = str(audiofile.tag.artist)
+                album = str(audiofile.tag.album)
+                numi = str(i)
+                tex = numi +" | "+ title +" | "+ artist +" | "+ album  
+                self.textBrowser.append(tex)
+                
+Antes de empezar a escribir las funciones de cada uno de nuestros botones primero debemos inicializar la mixer de pyGame.
+
+        #inisializamos pygame mixer para la musica
+        pygame.mixer.init() 
+Las siguientes dos funciones son las encargadas de cambiar la canción cuando uno de los sensores Barrier y/o Collicion son activados.
+
+La funcion stream_handler1 es la encargada de verificar si el sensor de Collision se activa, en este caso primero llama el dato "Collicion" de la firebase y con la ayuda de un if verifica si el dato es un 3, si el dato es un 3 esto significa que el sensor ah sido activado, por lo que llama el dato "Cancion" de la base de datos y le resta 1 para posterior mente actualizar "Cancion" con el numero resultante, posteriormente cargamos la cancion al mixer y le damos play para empezar la reproducción. Y por ultimo obtenemos los datos de la canción actual por medio de la metadata y los mandamos al display.
+
+        #funcion si el sensor de colider es acctivado
+        def stream_handler1(message):
+            #mandamos a llamar el dato collicion de la firebase
+            firebase = pyrebase.initialize_app(config)
+            db = firebase.database()
+            c = db.child("Collision").get()
+            co = c.val()
         
-        #verificamos que el sensor fue activado, en estecaso nos debe de dar una lectura de 3
-        if co == 3:
-            #llamamos el dato de cancion de firebase
+            #verificamos que el sensor fue activado, en estecaso nos debe de dar una lectura de 3
+            if co == 3:
+                #llamamos el dato de cancion de firebase
+                firebase = pyrebase.initialize_app(config)
+                db = firebase.database()
+                m = db.child("Cancion").get()
+                NC = m.val()
+                #le restamos uno al numero de canción actual
+                NC = NC - 1
+                #actualizamos la firabase con el numero de canción actualizado
+                firebase = pyrebase.initialize_app(config)
+                db = firebase.database()
+                upload= db.child("Cancion").set(NC)
+                #cargamos la canción deseada en el pygame mixer
+                pygame.mixer.music.load("100 canciones/track"+ str(NC) +".mp3")
+                audiofile = eyed3.load("100 canciones/track"+ str(NC) +".mp3")
+                pygame.mixer.init()
+                #y le damo play
+                pygame.mixer.music.play()
+            
+                # obtenemos los datos de la cancion actual de la metadata
+                title = str(audiofile.tag.title)
+                artist = str(audiofile.tag.artist)
+                album = str(audiofile.tag.album)
+            
+                #creamos una nueva imagen para el display
+                image = Image.new('1', (128, 64))
+                width = disp.width
+                height = disp.height
+                image = Image.new('1', (width, height))
+                draw = ImageDraw.Draw(image)
+                font = ImageFont.load_default()
+                draw.rectangle((100,100,width,height), outline=100, fill=255)
+                # Mandamos los datos de la cancion
+                draw.text((15, 16), "Suena "+ title + "\nPor " + artist + "\nDel album " + album, font=font, fill=255)
+                # Muestra Texto
+                disp.image(image)
+                disp.show()
+                t.sleep(2)
+
+La función stream_handler2 es prácticamente lo mismo que la función stream_handler1, solo que esta es la responsable de corroborar que el sensor barrier es activado, esto es llamando el dato "Barrier" y verificando si el dato obtenido es un 1, si esto es correcto sucede lo mismo que la funcion anterior solo que aquí envés de restarle 1, se le suma 1 al numero de canción actual.
+            
+        # funcion si el sensor de barrier es activado
+        def stream_handler2(message):
+            # llamamos el dato de barrier de la firebase
             firebase = pyrebase.initialize_app(config)
             db = firebase.database()
-            m = db.child("Cancion").get()
-            NC = m.val()
-            #le restamos uno al numero de cancion actual
-            NC = NC - 1
-            #actualizamos la firabase con el numero de cancion actualizado
-            firebase = pyrebase.initialize_app(config)
-            db = firebase.database()
-            upload= db.child("Cancion").set(NC)
-            #cargamos la cancion deceada en el pygame mixer
-            pygame.mixer.music.load("100 canciones/track"+ str(NC) +".mp3")
-            audiofile = eyed3.load("100 canciones/track"+ str(NC) +".mp3")
-            pygame.mixer.init()
-            #y le damo play
-            pygame.mixer.music.play()
-            
-            # obtenemos los datos de la cancion actual de la metadata
-            title = str(audiofile.tag.title)
-            artist = str(audiofile.tag.artist)
-            album = str(audiofile.tag.album)
-            
-            #creamos una nueva imagen para el display
-            image = Image.new('1', (128, 64))
-            width = disp.width
-            height = disp.height
-            image = Image.new('1', (width, height))
-            draw = ImageDraw.Draw(image)
-            font = ImageFont.load_default()
-            draw.rectangle((100,100,width,height), outline=100, fill=255)
-            # Mandamos los datos de la cancion
-            draw.text((15, 16), "Suena "+ title + "\nPor " + artist + "\nDel album " + album, font=font, fill=255)
-            # Muestra Texto
-            disp.image(image)
-            disp.show()
-            t.sleep(2)
-            
-    # funcion si el sensor de barrier es activado
-    def stream_handler2(message):
-        # llamamos el dato de barrier de la firebase
-        firebase = pyrebase.initialize_app(config)
-        db = firebase.database()
-        b = db.child("Barrier").get()
-        ba = b.val()
+            b = db.child("Barrier").get()
+            ba = b.val()
         
-        #coroboramos que el sensor ha sido activado, en este caso es un 1
-        if ba == 1:
-            #llamams el dato del numero de cancion de la firebase
-            firebase = pyrebase.initialize_app(config)
-            db = firebase.database()
-            m = db.child("Cancion").get()
-            NC = m.val()
-            #le sumamos 1
-            NC = NC + 1
-            #actualizamos el dato en la firebase
-            firebase = pyrebase.initialize_app(config)
-            db = firebase.database()
-            upload= db.child("Cancion").set(NC)
+            #coroboramos que el sensor ha sido activado, en este caso es un 1
+            if ba == 1:
+                #llamams el dato del numero de cancion de la firebase
+                firebase = pyrebase.initialize_app(config)
+                db = firebase.database()
+                m = db.child("Cancion").get()
+                NC = m.val()
+                #le sumamos 1
+                NC = NC + 1
+                #actualizamos el dato en la firebase
+                firebase = pyrebase.initialize_app(config)
+                db = firebase.database()
+                upload= db.child("Cancion").set(NC)
             
-            #cargamos la cancion en el mixer
-            pygame.mixer.music.load("100 canciones/track"+ str(NC) +".mp3")
-            audiofile = eyed3.load("100 canciones/track"+ str(NC) +".mp3")
-            pygame.mixer.init()
-            #y le damos play
-            pygame.mixer.music.play()
+                #cargamos la cancion en el mixer
+                pygame.mixer.music.load("100 canciones/track"+ str(NC) +".mp3")
+                audiofile = eyed3.load("100 canciones/track"+ str(NC) +".mp3")
+                pygame.mixer.init()
+                #y le damos play
+                pygame.mixer.music.play()
             
-            #obtenemos los datos de la cancion actual
-            title = str(audiofile.tag.title)
-            artist = str(audiofile.tag.artist)
-            album = str(audiofile.tag.album)
+                #obtenemos los datos de la cancion actual
+                title = str(audiofile.tag.title)
+                artist = str(audiofile.tag.artist)
+                album = str(audiofile.tag.album)
             
-            #creamos una nueva imagen para el display
-            image = Image.new('1', (128, 64))
-            width = disp.width
-            height = disp.height
-            image = Image.new('1', (width, height))
-            draw = ImageDraw.Draw(image)
-            font = ImageFont.load_default()
-            draw.rectangle((100,100,width,height), outline=100, fill=255)
-            #mandamos la cancion
-            draw.text((15, 16), "Suena "+ title + "\nPor " + artist + "\nDel album " + album, font=font, fill=255)
-            # Muestra Texto
-            disp.image(image)
-            disp.show()
-            t.sleep(2)
+                #creamos una nueva imagen para el display
+                image = Image.new('1', (128, 64))
+                width = disp.width
+                height = disp.height
+                image = Image.new('1', (width, height))
+                draw = ImageDraw.Draw(image)
+                font = ImageFont.load_default()
+                draw.rectangle((100,100,width,height), outline=100, fill=255)
+                #mandamos la cancion
+                draw.text((15, 16), "Suena "+ title + "\nPor " + artist + "\nDel album " + album, font=font, fill=255)
+                # Muestra Texto
+                disp.image(image)
+                disp.show()
+                t.sleep(2)
     
     #estas son las encargadas de checar constante mente por cambios de los detos de los sensores de barrier y collision
     my_stream1 = db.child("Collision").stream(stream_handler1)
