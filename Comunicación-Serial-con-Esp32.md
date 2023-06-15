@@ -1,4 +1,10 @@
 [Comunicación Serial con Esp32](https://github.com/ferestradaa/SistemasenChip/wiki/Raspberry-y-i2C)
+*** 
+### Introducción 
+***
+En esta página se documenta la creación de la base de datos como método intermediario para leer distintos estados entre varios dispositivos. La base de datos se encarga tanto de leer como escribir información dependiendo de la disponibilidad de uso. Generalmente, una vez que se los datos del Mbot han sido transmitidos mediante el RT Y TX del ESP32, este mismo se encarga de leerlos ordenadamente y subirlos a la sección correspondiente de la base de datos en firebase. 
+
+Para más información acerca de como crear y configurar una base de datos usando Firebase, utilice la documentación de esta [wiki](https://github.com/ferestradaa/RetoIOT/wiki/Crear-una-base-de-datos-en-Firebase)
 
 ```ino
 #include <WiFi.h>
